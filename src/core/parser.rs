@@ -282,6 +282,25 @@ impl IoProcessor for Parser {
             .collect();
         let final_metadata = self.parse_metadata_list(&ordered_sei_list)?;
 
+        // Dump final_metadata contents to a text file
+        let dump_path = self.output.as_ref()
+            .map(|p| {
+                let mut path = p.clone();
+                path.set_extension("txt");
+                path
+            })
+            .unwrap_or_else(|| PathBuf::from("final_metadata_dump.txt"));
+
+        let mut dump_file = File::create(&dump_path)?;
+        writeln!(dump_file, "--- Dumping final_metadata ---")?;
+        for (i, meta) in final_metadata.iter().enumerate() {
+            writeln!(dump_file, "Frame {}: {:#?}", i, meta)?;
+        }
+        writeln!(dump_file, "--- End of dump ---")?;
+
+        // Print the dump file path
+        println!("Dumped final_metadata to: {}", dump_path.display());
+
         // Sucessful parse & no --verify
         if !final_metadata.is_empty() {
             self.write_json(final_metadata)?;
