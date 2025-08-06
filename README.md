@@ -4,6 +4,33 @@ Previously named `hdr10plus_parser`, now it's more than just a parser.
 
 &nbsp;
 
+## Project Usages (including rust's normal usage)
+
+### Build
+
+```
+cargo build           #debug
+cargo build --release #release
+```
+
+### Debug in VSCode
+
+1. Install the [CodeLLDB](https://marketplace.visualstudio.com/items?itemName=vadimcn.vscode-lldb) extension.
+2. Create a launch configuration in `.vscode/launch.json`
+3. Run the debugger with `F5` or `Run > Start Debugging`.
+
+
+### Extract JSON metadata from HEVC file
+
+```console
+# Step 1: MP4 -> HEVC stream (with ffmpeg)
+ffmpeg -i input.mp4 -map 0:v:0 -c copy -bsf:v hevc_mp4toannexb output.hevc
+
+# Step 2: HEVC -> JSON metadata (with hdr10plus_tool)
+.\hdr10plus_tool.exe extract .\output.hevc -o metadata.json
+```
+
+
 ## **Building**
 ### **Toolchain**
 
